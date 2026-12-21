@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DishDeck waitlist</title>
+<meta name="description" content="Swipe recipes. Match on dinner. Get an email the day DishDeck comes out on iPhone.">
+<meta property="og:title" content="DishDeck: swipe recipes, match on dinner">
+<meta property="og:description" content="Get an email the day DishDeck comes out on iPhone.">
+<meta property="og:image" content="https://trevorpierce11-code.github.io/dishdeck-site/icon.png">
+<meta name="theme-color" content="#FFF3C4">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #FFF3C4; --surface: #FFFFFF; --ink: #1B1B1B; --accent: #1B1B1B; --on-accent: #FFF3C4;
+    --heart: #E5383B; --link: #6B5A1E; --text: #1B1B1B; --muted: #5A5340; --danger: #B3261E;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121110; --surface: #1F1D19; --ink: #4A4330; --accent: #FFD84D; --on-accent: #121110;
+      --heart: #FF5A5F; --link: #FFD84D; --text: #FFF6D9; --muted: #BDB49A; --danger: #FF8A80;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; }
+  main { max-width: 480px; margin: 0 auto; padding: 32px 16px 48px; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
+  .brand img { width: 48px; height: 48px; border-radius: 12px; border: 1.5px solid var(--ink); box-shadow: 0 2px 0 var(--ink); }
+  .brand span { font-weight: 800; font-size: 24px; letter-spacing: -0.3px; }
+  h1 { font-size: 40px; line-height: 1.05; letter-spacing: -1px; margin: 0 0 12px; font-weight: 800; }
+  h1 .heart { color: var(--heart); }
+  .lead { margin: 0 0 24px; color: var(--text); }
+  .card { background: var(--surface); border: 1.5px solid var(--ink); border-radius: 12px; box-shadow: 0 2px 0 var(--ink); padding: 24px 16px; }
+  label { display: block; font-weight: 600; font-size: 15px; margin: 0 0 4px; }
+  .opt { font-weight: 400; color: var(--muted); }
+  input[type=text], input[type=email] { width: 100%; font: inherit; color: var(--text); background: var(--bg);
+    border: 1.5px solid var(--ink); border-radius: 12px; padding: 12px; margin: 0 0 16px; }
+  input:focus { outline: 2px solid var(--link); outline-offset: 2px; }
+  fieldset { border: 0; padding: 0; margin: 0 0 24px; }
+  legend { font-weight: 600; font-size: 15px; padding: 0; margin: 0 0 8px; }
+  .seg { display: flex; gap: 8px; }
+  .seg label { flex: 1; margin: 0; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg span { display: block; text-align: center; font-weight: 600; padding: 10px 12px; border-radius: 999px;
+    border: 1.5px solid var(--ink); background: var(--surface); cursor: pointer; }
+  .seg input:checked + span { background: var(--accent); color: var(--on-accent); }
+  .seg input:focus-visible + span { outline: 2px solid var(--link); outline-offset: 2px; }
+  button { width: 100%; font: inherit; font-weight: 700; color: var(--on-accent); background: var(--accent);
+    border: 1.5px solid var(--ink); border-radius: 999px; padding: 14px 20px; box-shadow: 0 2px 0 var(--ink); cursor: pointer; }
+  button:active { transform: translateY(2px); box-shadow: none; }
+  button:disabled { opacity: 0.6; }
+  .note { font-size: 13px; color: var(--muted); margin: 16px 0 0; }
+  .error { color: var(--danger); font-size: 15px; margin: 12px 0 0; }
+  .done h2 { margin: 0 0 8px; font-size: 24px; line-height: 1.2; }
+  .done p { margin: 0; }
+  ul.points { list-style: none; padding: 0; margin: 24px 0 0; }
+  ul.points li { margin: 0 0 8px; padding-left: 24px; position: relative; }
+  ul.points li::before { content: "\2665"; color: var(--heart); position: absolute; left: 0; }
+  a { color: var(--link); }
+  footer { margin-top: 32px; font-size: 13px; color: var(--muted); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="icon.png" alt=""><span>DishDeck</span></div>
+
+  <h1>Swipe recipes. Match on dinner<span class="heart">.</span></h1>
+  <p class="lead">DishDeck is an iPhone app for figuring out what to cook. Swipe through hundreds of recipes, and when you and your partner or a friend both like the same one, it's a match. It's in App Store review now. Leave your email and you'll hear the day it's out.</p>
+
+  <div class="card">
+    <form id="form" novalidate>
+      <label for="first_name">First name <span class="opt">(optional)</span></label>
+      <input id="first_name" name="first_name" type="text" autocomplete="given-name" maxlength="60">
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254">
+
+      <fieldset>
+        <legend>Do you have an iPhone?</legend>
+        <div class="seg">
+          <label><input type="radio" name="has_iphone" value="yes"><span>Yes</span></label>
+          <label><input type="radio" name="has_iphone" value="no"><span>Not yet</span></label>
+        </div>
+      </fieldset>
+
+      <button id="submit" type="submit">Join the waitlist</button>
+      <p id="error" class="error" role="alert" hidden></p>
+      <p class="note">I'll only use your email to tell you when DishDeck launches. No spam, and it's never sold or shared. Want off the list? Email <a href="mailto:SupportDishDeck@gmail.com">SupportDishDeck@gmail.com</a>.</p>
+    </form>
+
+    <div id="done" class="done" hidden aria-live="polite">
+      <h2 id="done-title">You're on the list.</h2>
+      <p id="done-text">I'll email you the day DishDeck is on the App Store.</p>
+    </div>
+  </div>
+
+  <ul class="points">
+    <li>Like a recipe and the full ingredients and steps open up.</li>
+    <li>Match with your partner or friends on what to make.</li>
+    <li>Every recipe shows where its nutrition numbers come from.</li>
+  </ul>
+
+  <footer>DishDeck is iPhone only for now. <a href="privacy.html">Privacy Policy</a> · <a href="./">Support</a></footer>
+</main>
+
+<script>
+  const SUPABASE_URL = 'https://mbsczbmjochehtfluihe.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_TCXp_v0D7r5vnDpdJQqv8g_s8jvr7Vh'; // public key, insert-only on this table
+
+  const form = document.getElementById('form');
+  const err = document.getElementById('error');
+  const btn = document.getElementById('submit');
+
+  function showError(msg) { err.textContent = msg; err.hidden = false; }
+  function finish(title, text) {
+    document.getElementById('done-title').textContent = title;
+    document.getElementById('done-text').textContent = text;
+    form.hidden = true;
+    document.getElementById('done').hidden = false;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.hidden = true;
+    const email = form.email.value.trim();
+    const first = form.first_name.value.trim();
+    const iphone = form.querySelector('input[name=has_iphone]:checked');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { showError('That email doesn\u2019t look right. Mind checking it?'); form.email.focus(); return; }
+
+    const source = (new URLSearchParams(location.search).get('src') || 'instagram').replace(/[^a-z0-9_-]/gi, '').slice(0, 40);
+    btn.disabled = true; btn.textContent = 'Adding you\u2026';
+    try {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/waitlist', {
+        method: 'POST',
+        headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({ email, first_name: first || null, has_iphone: iphone ? iphone.value === 'yes' : null, source })
+      });
+      if (res.ok) {
+        finish(first ? 'You\u2019re on the list, ' + first + '.' : 'You\u2019re on the list.', 'I\u2019ll email you the day DishDeck is on the App Store.');
+        return;
+      }
+      // A second sign-up with the same email is a unique violation: Postgres code 23505, HTTP 409.
+      let code = '';
+      try { code = String((await res.json()).code || ''); } catch (_) {}
+      if (code === '23505' || res.status === 409) {
+        finish('You\u2019re already on the list.', 'Nothing else to do. I\u2019ll email you the day it launches.');
+      } else if (code === '23514' || res.status === 400) {
+        showError('That email doesn\u2019t look right. Mind checking it?');
+        form.email.focus();
+      } else {
+        throw new Error(res.status + ' ' + code);
+      }
+    } catch (_) {
+      showError('Something went wrong on my end. Try again in a minute, or email SupportDishDeck@gmail.com and I\u2019ll add you.');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Join the waitlist';
+    }
+  });
+</script>
+</body>
+</html>
