@@ -80,9 +80,9 @@
   // ── The launch switch ─────────────────────────────────────────────────────
   // false: before launch, the page offers the waitlist.
   // true:  DishDeck is live, the page offers the App Store.
-  const LIVE = false;
-  // App Store Connect → App Information → Apple ID.
-  const APP_STORE_ID = '6849417103';
+  const LIVE = true;
+  // The App Store listing (Apple ID 6849417103).
+  const APP_STORE_URL = 'https://apps.apple.com/us/app/dishdeck-swipe-recipes/id6849417103';
   // ──────────────────────────────────────────────────────────────────────────
 
   const code = (new URLSearchParams(location.search).get('c') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12);
@@ -114,7 +114,7 @@
   });
 
   if (LIVE) {
-    $('store').href = 'https://apps.apple.com/app/id' + APP_STORE_ID;
+    $('store').href = APP_STORE_URL;
     $('store').hidden = false;
     $('stepsLive').hidden = false;
   } else {
