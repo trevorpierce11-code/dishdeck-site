@@ -41,6 +41,9 @@
   legend { font-weight: 600; font-size: 15px; padding: 0; margin: 0 0 8px; }
   .seg { display: flex; gap: 8px; }
   .seg label { flex: 1; margin: 0; }
+  .seg.four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 420px) { .seg.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .seg.four span { padding: 10px 4px; }
   .seg input { position: absolute; opacity: 0; pointer-events: none; }
   .seg span { display: block; text-align: center; font-weight: 600; padding: 10px 12px; border-radius: 999px;
     border: 1.5px solid var(--ink); background: var(--surface); cursor: pointer; }
@@ -82,6 +85,16 @@
         <div class="seg">
           <label><input type="radio" name="has_iphone" value="yes"><span>Yes</span></label>
           <label><input type="radio" name="has_iphone" value="no"><span>Not yet</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Who would you use it with? <span class="opt">(optional)</span></legend>
+        <div class="seg four">
+          <label><input type="radio" name="use_with" value="partner"><span>Partner</span></label>
+          <label><input type="radio" name="use_with" value="roommate"><span>Roommate</span></label>
+          <label><input type="radio" name="use_with" value="friends"><span>Friends</span></label>
+          <label><input type="radio" name="use_with" value="family"><span>Family</span></label>
         </div>
       </fieldset>
 
@@ -132,11 +145,22 @@
     const source = (new URLSearchParams(location.search).get('src') || 'instagram').replace(/[^a-z0-9_-]/gi, '').slice(0, 40);
     btn.disabled = true; btn.textContent = 'Adding you\u2026';
     try {
-      const res = await fetch(SUPABASE_URL + '/rest/v1/waitlist', {
+      const useWith = form.querySelector('input[name=use_with]:checked');
+      const row = { email, first_name: first || null, has_iphone: iphone ? iphone.value === 'yes' : null, source };
+      if (useWith) row.use_with = useWith.value;
+      const send = (body) => fetch(SUPABASE_URL + '/rest/v1/waitlist', {
         method: 'POST',
         headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-        body: JSON.stringify({ email, first_name: first || null, has_iphone: iphone ? iphone.value === 'yes' : null, source })
+        body: JSON.stringify(body)
       });
+      let res = await send(row);
+      // If the use_with column isn't there yet (or can't be written), save the sign-up without it
+      // rather than losing it. PGRST204 = unknown column, 42703 = undefined column, 42501 = no permission.
+      if (!res.ok && 'use_with' in row) {
+        let c = '';
+        try { c = String((await res.clone().json()).code || ''); } catch (_) {}
+        if (c === 'PGRST204' || c === '42703' || c === '42501') { delete row.use_with; res = await send(row); }
+      }
       if (res.ok) {
         finish(first ? 'You\u2019re on the list, ' + first + '.' : 'You\u2019re on the list.', 'I\u2019ll email you the day DishDeck is on the App Store.');
         return;
