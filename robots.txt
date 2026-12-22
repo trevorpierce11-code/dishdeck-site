@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://trevorpierce11-code.github.io/dishdeck-site/sitemap.xml
