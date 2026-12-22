@@ -74,7 +74,7 @@
   </ol>
   <p id="stepsSoon" hidden>DishDeck isn't on the App Store yet. Join the waitlist and we'll email you the day it's out. Keep this code: once you've signed up, enter it in <strong>Friends → Add friends → Enter an invite code</strong>.</p>
 
-  <p class="note">Already have DishDeck? “Open in DishDeck” opens the invite in the app.</p>
+  <p class="note">Already have DishDeck? “Open in DishDeck” opens the invite in the app. Just installed it? Open DishDeck and sign up: it will ask whether your friend invited you.</p>
 
 <script>
   // ── The launch switch ─────────────────────────────────────────────────────
@@ -113,6 +113,18 @@
     setTimeout(() => ($('copy').textContent = 'Copy code'), 2000);
   });
 
+  // Count the open for the person who sent the invite, and note it so the app
+  // can offer this invite on first launch after installing (see Privacy).
+  const SUPABASE_URL = 'https://mbsczbmjochehtfluihe.supabase.co';
+  const PUBLISHABLE_KEY = 'sb_publishable_TCXp_v0D7r5vnDpdJQqv8g_s8jvr7Vh';
+  if (code) {
+    fetch(SUPABASE_URL + '/rest/v1/rpc/invite_open', {
+      method: 'POST',
+      keepalive: true,
+      headers: { 'Content-Type': 'application/json', apikey: PUBLISHABLE_KEY },
+      body: JSON.stringify({ code: code, opened_in: 'web' }),
+    }).catch(() => {});
+  }
   if (LIVE) {
     $('store').href = APP_STORE_URL;
     $('store').hidden = false;
