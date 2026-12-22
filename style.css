@@ -17,3 +17,15 @@ a { color: var(--accent); }
 .muted { color: var(--muted); font-size: 13px; }
 .box { background: var(--surface); border-radius: 12px; padding: 16px; margin: 16px 0; }
 nav { border-top: 1px solid var(--border); margin-top: 48px; padding-top: 16px; display: flex; gap: 24px; font-size: 13px; }
+/* Used by switch-from-mealime.html; no other page has these elements or classes. */
+h3 { font-size: 17px; margin: 20px 0 4px; }
+.box > h3:first-child { margin-top: 0; }
+.box > p:last-child { margin-bottom: 0; }
+ol { padding-left: 24px; }
+.lede { font-size: 19px; color: var(--muted); }
+.cta { display: inline-block; margin: 8px 0 4px; padding: 14px 22px; border-radius: 12px;
+  background: var(--text); color: var(--bg); font-weight: 700; text-decoration: none; }
+.cta:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+ul.no li::marker { content: "\2715  "; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 15px; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
